@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gurukul Olympiad School | Chhatrapati Sambhajinagar</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            navy: '#0b192c',
+                            royal: '#1e3a8a',
+                            light: '#f0f7ff',
+                            gold: '#d4af37',
+                            accent: '#2563eb'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Cinzel', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <style>
+        /* Custom Styles & Utilities */
+        :root {
+            --brand-navy: #0b192c;
+            --brand-royal: #1e3a8a;
+            --brand-light: #f0f7ff;
+            --brand-gold: #d4af37;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #ffffff;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+
+        /* Glassmorphism */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* Custom Animations */
+        .gradient-text {
+            background: linear-gradient(135deg, #0b192c 0%, #1e3a8a 50%, #2563eb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gradient-gold {
+            background: linear-gradient(135deg, #d4af37 0%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Preloader */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background-color: #0b192c;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background: rgba(11, 25, 44, 0.95);
+            align-items: center;
+            justify-content: center;
+        }
+        .lightbox.active {
+            display: flex;
+        }
+
+        /* Accordion transition */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+    </style>
+</head>
+<body class="relative">
+
+    <!-- Scroll Progress Indicator -->
+    <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-brand-royal via-brand-accent to-brand-gold z-50 transition-all duration-150" style="width: 0%"></div>
+
+    <!-- Preloader -->
+    <div id="loader">
+        <div class="w-20 h-20 border-4 border-brand-gold border-t-transparent rounded-full animate-spin mb-4"></div>
+        <div class="font-serif text-2xl text-white tracking-widest uppercase">Gurukul</div>
+        <div class="text-xs text-slate-400 tracking-wider uppercase mt-1">Olympiad School</div>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox p-4" onclick="closeLightbox()">
+        <span class="absolute top-6 right-6 text-white text-3xl cursor-pointer hover:text-brand-gold transition"><i class="fas fa-times"></i></span>
+        <img id="lightbox-img" class="max-w-full max-h-[90vh] rounded-lg shadow-2xl object-contain" src="" alt="Enlarged view">
+    </div>
+
+    <!-- Floating Navbar -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 py-5">
+        <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-3 group">
+                <div class="w-10 h-10 rounded-full bg-brand-navy flex items-center justify-center text-brand-gold font-serif font-bold text-xl shadow-md group-hover:scale-105 transition-transform">
+                    G
+                </div>
+                <div>
+                    <span class="font-serif font-bold text-lg md:text-xl tracking-tight text-brand-navy block leading-none">GURUKUL</span>
+                    <span class="text-[10px] tracking-widest text-brand-royal uppercase font-semibold">Olympiad School</span>
+                </div>
+            </a>
+
+            <!-- Desktop Links -->
+            <nav class="hidden lg:flex items-center space-x-7 text-sm font-medium text-slate-700">
+                <a href="#about" class="hover:text-brand-royal transition-colors">About</a>
+                <a href="#philosophy" class="hover:text-brand-royal transition-colors">Philosophy</a>
+                <a href="#academics" class="hover:text-brand-royal transition-colors">Academics</a>
+                <a href="#switch" class="hover:text-brand-royal transition-colors">SWitCh</a>
+                <a href="#facilities" class="hover:text-brand-royal transition-colors">Facilities</a>
+                <a href="#campus" class="hover:text-brand-royal transition-colors">Campus</a>
+                <a href="#achievements" class="hover:text-brand-royal transition-colors">Achievements</a>
+                <a href="#admissions" class="hover:text-brand-royal transition-colors">Admissions</a>
+                <a href="#contact" class="hover:text-brand-royal transition-colors">Contact</a>
+            </nav>
+
+            <div class="hidden lg:flex items-center">
+                <a href="#admissions" class="px-5 py-2.5 rounded-full bg-brand-royal hover:bg-brand-navy text-white text-sm font-semibold shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5">
+                    Admission Enquiry
+                </a>
+            </div>
+
+            <!-- Mobile Hamburger Button -->
+            <button id="menu-btn" class="lg:hidden text-brand-navy focus:outline-none p-2" aria-label="Toggle Menu">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden glass-nav absolute top-full left-0 right-0 p-6 shadow-xl border-t border-slate-100 flex-col space-y-4">
+            <a href="#about" class="mobile-link text-slate-700 font-medium hover:text-brand-royal">About</a>
+            <a href="#philosophy" class="mobile-link text-slate-700 font-medium hover:text-brand-royal">Philosophy</a>
+            <a href="#academics" class="mobile-link text-slate-700 font-medium hover:text-brand-royal">Academics</a>
+            <a href="#switch" class="mobile-link text-slate-700 font-medium hover:text-brand-royal">SWitCh</a>
+            <a href="#facilities" class="mobile-link text-slate-700 font-medium hover:text-brand-royal">Facilities</a>
+            <a href="#campus" class="mobile-link text-slate-700 font-medium hover:text-brand-royal">Campus</a>
+            <a href="#achievements" class="mobile-link text-slate-700 font-medium hover:text-brand-royal">Achievements</a>
+            <a href="#admissions" class="mobile-link text-slate-700 font-medium hover:text-brand-royal">Admissions</a>
+            <a href="#contact" class="mobile-link text-slate-700 font-medium hover:text-brand-royal">Contact</a>
+            <a href="#admissions" class="mobile-link inline-block text-center w-full py-3 rounded-full bg-brand-royal text-white font-semibold">Admission Enquiry</a>
+        </div>
+    </header>
+
+    <!-- SECTION 1: HERO -->
+    <section class="relative min-h-screen flex items-center justify-center pt-24 pb-16 overflow-hidden bg-gradient-to-b from-slate-50 via-brand-light/30 to-white">
+        <!-- Floating Abstract Decorative Background Elements -->
+        <div class="absolute top-20 left-10 w-72 h-72 bg-blue-200/40 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 right-10 w-96 h-96 bg-amber-100/50 rounded-full blur-3xl pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Text Content Column -->
+                <div class="lg:col-span-7 space-y-8">
+                    <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-brand-light border border-blue-100 text-brand-royal text-xs md:text-sm font-semibold tracking-wide uppercase">
+                        <span class="w-2 h-2 rounded-full bg-brand-gold animate-pulse"></span>
+                        <span>Affiliated to CBSE • Code 1130819</span>
+                    </div>
+
+                    <h1 class="hero-title font-serif text-4xl sm:text-6xl xl:text-7xl font-bold text-brand-navy leading-[1.1]">
+                        Every Child Is <br>
+                        <span class="gradient-text italic font-normal">Unique.</span>
+                    </h1>
+
+                    <p class="hero-sub text-lg md:text-xl text-slate-600 max-w-2xl font-light leading-relaxed">
+                        Where academic excellence, Olympiad preparation, and holistic development seamlessly come together under one roof.
+                    </p>
+
+                    <div class="hero-cta flex flex-col sm:flex-row items-stretch sm:items-center space-y-4 sm:space-y-0 sm:space-x-5 pt-2">
+                        <a href="#about" class="px-8 py-4 rounded-full bg-brand-royal text-white font-semibold shadow-lg shadow-blue-900/20 hover:bg-brand-navy hover:shadow-xl transition-all duration-300 text-center transform hover:-translate-y-1">
+                            Explore Gurukul
+                        </a>
+                        <a href="#admissions" class="px-8 py-4 rounded-full bg-white text-brand-navy border border-slate-200 font-semibold shadow-sm hover:bg-slate-50 hover:border-slate-300 transition-all duration-300 text-center transform hover:-translate-y-1">
+                            Admission Enquiry
+                        </a>
+                    </div>
+
+                    <!-- Quick Highlights Strip -->
+                    <div class="pt-8 border-t border-slate-200/80 grid grid-cols-3 gap-4 max-w-lg">
+                        <div>
+                            <div class="font-serif font-bold text-2xl text-brand-navy">2017</div>
+                            <div class="text-xs text-slate-500 uppercase tracking-wider font-medium">Established</div>
+                        </div>
+                        <div>
+                            <div class="font-serif font-bold text-2xl text-brand-navy">100%</div>
+                            <div class="text-xs text-slate-500 uppercase tracking-wider font-medium">CBSE Curriculum</div>
+                        </div>
+                        <div>
+                            <div class="font-serif font-bold text-2xl text-brand-navy">Integrated</div>
+                            <div class="text-xs text-slate-500 uppercase tracking-wider font-medium">Coaching</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Layered Hero Composition -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <!-- Main Hero Photo -->
+                        <div class="relative z-10 rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/5]">
+                            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1000&q=80" alt="Students learning in modern classroom" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/60 via-transparent to-transparent"></div>
+                        </div>
+
+                        <!-- Secondary Layered Image Badge -->
+                        <div class="absolute -bottom-6 -left-6 z-20 w-48 sm:w-56 rounded-2xl overflow-hidden shadow-xl border-4 border-white hidden sm:block">
+                            <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=600&q=80" alt="Teacher guiding student" class="w-full h-36 object-cover">
+                        </div>
+
+                        <!-- Floating Glass Metric Card -->
+                        <div class="absolute top-12 -right-6 z-20 glass-card p-4 rounded-2xl shadow-lg border border-white/80 max-w-[200px] hidden sm:block">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center font-bold">
+                                    <i class="fas fa-trophy text-lg"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-500 font-medium">Olympiad</div>
+                                    <div class="text-sm font-bold text-brand-navy">Excellence Hub</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <a href="#about" class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center text-slate-400 hover:text-brand-royal transition-colors">
+            <span class="text-[10px] tracking-widest uppercase font-semibold mb-2">Scroll</span>
+            <i class="fas fa-arrow-down animate-bounce text-sm"></i>
+        </a>
+    </section>
+
+    <!-- SECTION 2: ABOUT -->
+    <section id="about" class="py-24 bg-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                
+                <!-- Editorial Image Column -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=80" alt="Gurukul Olympiad School Campus Experience" class="w-full h-[500px] object-cover">
+                    </div>
+                    <!-- Overlapping Decorative Frame -->
+                    <div class="absolute -bottom-8 -right-8 w-2/3 h-2/3 border-2 border-brand-gold/40 rounded-3xl -z-10 hidden sm:block"></div>
+                </div>
+
+                <!-- Text Content -->
+                <div class="lg:col-span-6 space-y-8">
+                    <div>
+                        <span class="text-brand-royal font-semibold text-xs tracking-widest uppercase block mb-2">Who We Are</span>
+                        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-brand-navy leading-tight">
+                            More Than A School.
+                        </h2>
+                    </div>
+
+                    <p class="text-slate-600 text-lg leading-relaxed font-light">
+                        Founded in 2017 in Chhatrapati Sambhajinagar, Gurukul Olympiad School was established with a clear vision: to create an educational ecosystem that eliminates the divide between formal schooling and competitive exam coaching.
+                    </p>
+
+                    <p class="text-slate-600 leading-relaxed font-light">
+                        Affiliated with the Central Board of Secondary Education (CBSE Affiliation No. 1130819), we nurture each student’s inherent potential through personalized attention, conceptual clarity, and a supportive environment designed to build strong academic foundations alongside life skills.
+                    </p>
+
+                    <!-- Stat Badges Grid -->
+                    <div class="grid grid-cols-2 gap-6 pt-4">
+                        <div class="p-6 rounded-2xl bg-brand-light border border-blue-50">
+                            <div class="font-serif text-4xl font-bold text-brand-navy mb-1" id="counter-2017">2017</div>
+                            <div class="text-sm font-semibold text-slate-700">Founded Year</div>
+                            <div class="text-xs text-slate-500 mt-1">Established with modern vision</div>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-amber-50/50 border border-amber-100/60">
+                            <div class="font-serif text-4xl font-bold text-brand-navy mb-1">1130819</div>
+                            <div class="text-sm font-semibold text-slate-700">CBSE Affiliation</div>
+                            <div class="text-xs text-slate-500 mt-1">Officially verified board code</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: PHILOSOPHY -->
+    <section id="philosophy" class="py-24 bg-slate-50 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-royal font-semibold text-xs tracking-widest uppercase block mb-2">Our Guiding Light</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-brand-navy">The Gurukul Way</h2>
+                <p class="text-slate-600 mt-4 text-lg">Four core pillars that redefine how education is imparted.</p>
+            </div>
+
+            <!-- Asymmetrical Asymmetric Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Pillar 1 -->
+                <div class="bg-white p-8 sm:p-10 rounded-3xl shadow-sm border border-slate-100 flex flex-col justify-between hover:shadow-md transition-shadow">
+                    <div class="flex items-start justify-between mb-8">
+                        <span class="font-serif text-5xl font-bold text-slate-200">01</span>
+                        <div class="w-12 h-12 rounded-2xl bg-blue-50 text-brand-royal flex items-center justify-center text-xl">
+                            <i class="fas fa-fingerprint"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-2xl font-bold text-brand-navy mb-3">Every Child Is Unique</h3>
+                        <p class="text-slate-600 leading-relaxed font-light">
+                            We recognize that every student learns differently. Teaching methodologies are adapted to support distinct learning speeds, strengths, and intellectual curiosities.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="bg-brand-navy text-white p-8 sm:p-10 rounded-3xl shadow-xl flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-brand-royal/40 rounded-full blur-2xl"></div>
+                    <div class="flex items-start justify-between mb-8 relative z-10">
+                        <span class="font-serif text-5xl font-bold text-slate-700">02</span>
+                        <div class="w-12 h-12 rounded-2xl bg-white/10 text-brand-gold flex items-center justify-center text-xl">
+                            <i class="fas fa-home"></i>
+                        </div>
+                    </div>
+                    <div class="relative z-10">
+                        <h3 class="font-serif text-2xl font-bold text-white mb-3">Schooling + Coaching Under One Roof</h3>
+                        <p class="text-slate-300 leading-relaxed font-light">
+                            Eliminating the physical and mental stress of attending dual institutions. Regular academic study and competitive preparation are integrated into a single balanced schedule.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="bg-gradient-to-br from-blue-900 to-brand-royal text-white p-8 sm:p-10 rounded-3xl shadow-lg flex flex-col justify-between">
+                    <div class="flex items-start justify-between mb-8">
+                        <span class="font-serif text-5xl font-bold text-blue-400/30">03</span>
+                        <div class="w-12 h-12 rounded-2xl bg-white/10 text-white flex items-center justify-center text-xl">
+                            <i class="fas fa-chess-king"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-2xl font-bold text-white mb-3">Jack of All, Master of At Least One</h3>
+                        <p class="text-blue-100 leading-relaxed font-light">
+                            While encouraging well-rounded development across arts, sports, and academics, we push each student to discover and excel deeply in at least one specific discipline.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Pillar 4 -->
+                <div class="bg-white p-8 sm:p-10 rounded-3xl shadow-sm border border-slate-100 flex flex-col justify-between hover:shadow-md transition-shadow">
+                    <div class="flex items-start justify-between mb-8">
+                        <span class="font-serif text-5xl font-bold text-slate-200">04</span>
+                        <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-2xl font-bold text-brand-navy mb-3">Not Just A School — A Career School</h3>
+                        <p class="text-slate-600 leading-relaxed font-light">
+                            Education oriented toward future readiness. We instill problem-solving capabilities, logical thinking, and early orientation for competitive milestones ahead.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: ACADEMICS -->
+    <section id="academics" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-brand-royal font-semibold text-xs tracking-widest uppercase block">Academic Rigor</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold text-brand-navy leading-tight">
+                        Curriculum Designed for Excellence
+                    </h2>
+                    <p class="text-slate-600 leading-relaxed font-light">
+                        Our academic framework builds a seamless bridge between board requirements and national level competitive evaluations.
+                    </p>
+
+                    <div class="space-y-4 pt-4">
+                        <!-- Feature item -->
+                        <div class="flex items-start space-x-4 p-4 rounded-xl hover:bg-slate-50 transition-colors">
+                            <div class="w-10 h-10 rounded-lg bg-blue-100 text-brand-royal flex items-center justify-center shrink-0 mt-1">
+                                <i class="fas fa-book-open"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-brand-navy text-lg">CBSE Board Syllabus</h4>
+                                <p class="text-sm text-slate-500 font-light mt-0.5">Comprehensive coverage of core NCERT guidelines with interactive smart classrooms.</p>
+                            </div>
+                        </div>
+
+                        <!-- Feature item -->
+                        <div class="flex items-start space-x-4 p-4 rounded-xl hover:bg-slate-50 transition-colors">
+                            <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-1">
+                                <i class="fas fa-award"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-brand-navy text-lg">Olympiad Foundation</h4>
+                                <p class="text-sm text-slate-500 font-light mt-0.5">Specialized coaching for Science, Mathematics, Cyber, and English Olympiads from early grades.</p>
+                            </div>
+                        </div>
+
+                        <!-- Feature item -->
+                        <div class="flex items-start space-x-4 p-4 rounded-xl hover:bg-slate-50 transition-colors">
+                            <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-1">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-brand-navy text-lg">Smart Learning & Mentorship</h4>
+                                <p class="text-sm text-slate-500 font-light mt-0.5">Digital learning aids paired with experienced faculty focused on conceptual mastery.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Imagery Composition -->
+                <div class="lg:col-span-7 grid grid-cols-2 gap-4">
+                    <div class="space-y-4">
+                        <div class="rounded-2xl overflow-hidden shadow-lg h-64">
+                            <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=80" alt="Students in modern lab" class="w-full h-full object-cover">
+                        </div>
+                        <div class="rounded-2xl overflow-hidden shadow-lg h-48 bg-brand-navy p-6 text-white flex flex-col justify-between">
+                            <i class="fas fa-lightbulb text-3xl text-brand-gold"></i>
+                            <div>
+                                <div class="text-sm font-light text-slate-300">Focus On</div>
+                                <div class="text-xl font-serif font-bold">Conceptual Clarity</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-4 pt-8">
+                        <div class="rounded-2xl overflow-hidden shadow-lg h-48 bg-brand-light p-6 text-brand-navy border border-blue-100 flex flex-col justify-between">
+                            <i class="fas fa-microscope text-3xl text-brand-royal"></i>
+                            <div>
+                                <div class="text-sm font-light text-slate-500">Methodology</div>
+                                <div class="text-xl font-serif font-bold">Practical Learning</div>
+                            </div>
+                        </div>
+                        <div class="rounded-2xl overflow-hidden shadow-lg h-64">
+                            <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=800&q=80" alt="Student writing" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: SWitCh (Feature Section) -->
+    <section id="switch" class="py-24 bg-brand-navy text-white relative overflow-hidden">
+        <!-- Ambient background lighting -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-brand-royal/30 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <span class="text-brand-gold font-semibold text-xs tracking-widest uppercase block mb-2">Integrated Methodology</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold">School + Coaching. One Journey.</h2>
+                <p class="text-slate-300 mt-4 text-lg font-light">
+                    The SWitCh framework integrates conventional school education directly with competitive examination prep.
+                </p>
+            </div>
+
+            <!-- Connected Timeline Journey -->
+            <div class="relative max-w-4xl mx-auto">
+                <!-- Connecting Horizontal Line (Desktop) -->
+                <div class="hidden md:block absolute top-1/2 left-0 right-0 h-1 bg-slate-700 -translate-y-1/2 z-0"></div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative z-10">
+                    
+                    <!-- Step 1 -->
+                    <div class="bg-slate-800/80 backdrop-blur-md p-6 rounded-2xl border border-slate-700/60 text-center flex flex-col items-center">
+                        <div class="w-14 h-14 rounded-full bg-brand-royal text-white flex items-center justify-center font-bold text-xl mb-4 border-4 border-brand-navy shadow-lg">
+                            1
+                        </div>
+                        <h4 class="font-serif font-bold text-lg mb-2">School</h4>
+                        <p class="text-xs text-slate-400 font-light">Strong CBSE foundational academics and regular curriculum guidance.</p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="bg-slate-800/80 backdrop-blur-md p-6 rounded-2xl border border-slate-700/60 text-center flex flex-col items-center">
+                        <div class="w-14 h-14 rounded-full bg-brand-royal text-white flex items-center justify-center font-bold text-xl mb-4 border-4 border-brand-navy shadow-lg">
+                            2
+                        </div>
+                        <h4 class="font-serif font-bold text-lg mb-2">Learning</h4>
+                        <p class="text-xs text-slate-400 font-light">Interactive smart sessions building deeper conceptual interest.</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="bg-slate-800/80 backdrop-blur-md p-6 rounded-2xl border border-slate-700/60 text-center flex flex-col items-center">
+                        <div class="w-14 h-14 rounded-full bg-brand-gold text-brand-navy flex items-center justify-center font-bold text-xl mb-4 border-4 border-brand-navy shadow-lg">
+                            3
+                        </div>
+                        <h4 class="font-serif font-bold text-lg mb-2">Olympiad Prep</h4>
+                        <p class="text-xs text-slate-400 font-light">Rigorous training for competitive examinations during school hours.</p>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="bg-slate-800/80 backdrop-blur-md p-6 rounded-2xl border border-slate-700/60 text-center flex flex-col items-center">
+                        <div class="w-14 h-14 rounded-full bg-emerald-500 text-white flex items-center justify-center font-bold text-xl mb-4 border-4 border-brand-navy shadow-lg">
+                            4
+                        </div>
+                        <h4 class="font-serif font-bold text-lg mb-2">Future</h4>
+                        <p class="text-xs text-slate-400 font-light">Confident students ready for higher academic and competitive success.</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Value Callout -->
+            <div class="mt-16 text-center max-w-2xl mx-auto p-6 rounded-2xl bg-white/5 border border-white/10">
+                <p class="text-sm text-slate-300 font-light">
+                    <strong class="text-white font-semibold">Zero Travel Stress:</strong> No running between tuition centers after school hours. Energy saved is redirected toward self-study and recreation.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: FACILITIES -->
+    <section id="facilities" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-royal font-semibold text-xs tracking-widest uppercase block mb-2">Infrastructure</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-brand-navy">Modern Facilities</h2>
+                <p class="text-slate-600 mt-4 text-lg">A safe, equipped environment optimized for active discovery.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Facility 1 -->
+                <div class="group rounded-2xl overflow-hidden bg-slate-50 border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300">
+                    <div class="relative h-60 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=800&q=80" alt="Classroom Facility" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/60 to-transparent"></div>
+                        <span class="absolute bottom-4 left-4 text-white font-serif font-bold text-xl">Smart Classrooms</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-slate-600 text-sm leading-relaxed font-light">
+                            Equipped with audio-visual setups and digital boards to make complex scientific and mathematical concepts visual and intuitive.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Facility 2 -->
+                <div class="group rounded-2xl overflow-hidden bg-slate-50 border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300">
+                    <div class="relative h-60 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80" alt="Science Laboratory" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/60 to-transparent"></div>
+                        <span class="absolute bottom-4 left-4 text-white font-serif font-bold text-xl">Science & Math Labs</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-slate-600 text-sm leading-relaxed font-light">
+                            Well-maintained laboratory spaces where students conduct practical experiments to reinforce theoretical knowledge.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Facility 3 -->
+                <div class="group rounded-2xl overflow-hidden bg-slate-50 border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300">
+                    <div class="relative h-60 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=80" alt="School Library" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/60 to-transparent"></div>
+                        <span class="absolute bottom-4 left-4 text-white font-serif font-bold text-xl">Resource Library</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-slate-600 text-sm leading-relaxed font-light">
+                            A quiet haven housing reference material, competitive practice guides, literature, and educational journals.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 7: CAMPUS LIFE -->
+    <section id="campus" class="py-24 bg-slate-50 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-royal font-semibold text-xs tracking-widest uppercase block mb-2">Student Experience</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-brand-navy">Vibrant Campus Life</h2>
+                <p class="text-slate-600 mt-4 text-lg">Academics balanced with sports, culture, and collaborative events.</p>
+            </div>
+
+            <!-- Editorial Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 relative">
+                    <div class="rounded-3xl overflow-hidden shadow-2xl h-[450px]">
+                        <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1200&q=80" alt="Students engaged in group discussion" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="p-8 bg-white rounded-3xl shadow-sm border border-slate-100">
+                        <h3 class="font-serif text-2xl font-bold text-brand-navy mb-3">Holistic Growth</h3>
+                        <p class="text-slate-600 font-light leading-relaxed mb-4">
+                            Life at Gurukul extends beyond desk learning. Co-curricular activities, sports competitions, and cultural celebrations are integral to daily routines.
+                        </p>
+                        <ul class="space-y-3 text-sm text-slate-700 font-medium">
+                            <li class="flex items-center space-x-3">
+                                <i class="fas fa-check text-brand-royal"></i>
+                                <span>Sports & Physical Fitness Programs</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i class="fas fa-check text-brand-royal"></i>
+                                <span>Arts, Music & Cultural Festivities</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i class="fas fa-check text-brand-royal"></i>
+                                <span>Debates & Science Exhibitions</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 8: GALLERY -->
+    <section id="gallery" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-brand-royal font-semibold text-xs tracking-widest uppercase block mb-2">Visual Moments</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-brand-navy">Campus Gallery</h2>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-3 mb-12">
+                <button onclick="filterGallery('all')" class="gallery-btn px-5 py-2 rounded-full text-sm font-semibold bg-brand-navy text-white transition">All</button>
+                <button onclick="filterGallery('academics')" class="gallery-btn px-5 py-2 rounded-full text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Academics</button>
+                <button onclick="filterGallery('sports')" class="gallery-btn px-5 py-2 rounded-full text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Sports</button>
+                <button onclick="filterGallery('events')" class="gallery-btn px-5 py-2 rounded-full text-sm font-semibold bg-slate-100 text-slate-100 text-slate-700 hover:bg-slate-200 transition">Events</button>
+            </div>
+
+            <!-- Grid Items -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6" id="gallery-grid">
+                
+                <div class="gallery-item academics rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition cursor-pointer relative h-64" onclick="openLightbox('https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1000&q=80')">
+                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=80" alt="Classroom learning" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                </div>
+
+                <div class="gallery-item sports rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition cursor-pointer relative h-64" onclick="openLightbox('https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1000&q=80')">
+                    <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=600&q=80" alt="Sports field" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                </div>
+
+                <div class="gallery-item events rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition cursor-pointer relative h-64" onclick="openLightbox('https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1000&q=80')">
+                    <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=600&q=80" alt="School event" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                </div>
+
+                <div class="gallery-item academics rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition cursor-pointer relative h-64" onclick="openLightbox('https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1000&q=80')">
+                    <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=600&q=80" alt="Lab experiment" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                </div>
+
+              
+                <div class="gallery-item events rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition cursor-pointer relative h-64" onclick="openLightbox('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=80')">
+                    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=600&q=80" alt="Group activity" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 9: ACHIEVEMENTS -->
+    <section id="achievements" class="py-20 bg-brand-navy text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-slate-800">
+                <div class="p-6">
+                    <div class="font-serif text-5xl font-bold text-brand-gold mb-2">CBSE</div>
+                    <div class="text-sm uppercase tracking-wider text-slate-300 font-medium">Affiliated Institution</div>
+                    <p class="text-xs text-slate-400 mt-2 font-light">Code: 1130819</p>
+                </div>
+
+                <div class="p-6">
+                    <div class="font-serif text-5xl font-bold text-brand-gold mb-2">2017</div>
+                    <div class="text-sm uppercase tracking-wider text-slate-300 font-medium">Serving Quality Education</div>
+                    <p class="text-xs text-slate-400 mt-2 font-light">Years of academic excellence in Beed Bypass area</p>
+                </div>
+
+                <div class="p-6">
+                    <div class="font-serif text-5xl font-bold text-brand-gold mb-2">100%</div>
+                    <div class="text-sm uppercase tracking-wider text-slate-300 font-medium">Dedicated Faculty</div>
+                    <p class="text-xs text-slate-400 mt-2 font-light">Focused on individualized student progress</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 10: LEADERSHIP -->
+    <section class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-royal font-semibold text-xs tracking-widest uppercase block mb-2">Visionaries</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-brand-navy">Leadership & Guidance</h2>
+            </div>
+
+            <!-- Typographic Portrait Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-full bg-brand-light text-brand-royal flex items-center justify-center font-serif font-bold text-xl mb-6">
+                            M
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-brand-navy">School Management</h3>
+                        <p class="text-xs text-brand-royal font-semibold tracking-wider uppercase mt-1 mb-4">Board of Directors</p>
+                        <p class="text-slate-600 text-sm font-light leading-relaxed">
+                            Committed to maintaining high educational standards, modern infrastructure, and continuous teacher orientation programs.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center font-serif font-bold text-xl mb-6">
+                            A
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-brand-navy">Academic Council</h3>
+                        <p class="text-xs text-amber-600 font-semibold tracking-wider uppercase mt-1 mb-4">Pedagogy Team</p>
+                        <p class="text-slate-600 text-sm font-light leading-relaxed">
+                            A team of experienced educators designing integrated study modules for Olympiad and CBSE alignment.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 11: PARENT PARTNERSHIP -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="bg-brand-light rounded-3xl p-8 sm:p-16 border border-blue-100 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <span class="text-brand-royal font-semibold text-xs tracking-widest uppercase block">Collaborative Growth</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-navy">Parent Partnership</h2>
+                    <p class="text-slate-600 leading-relaxed font-light">
+                        We believe that a child’s progress thrives on open communication between parents and educators. Regular parent-teacher interactions ensure aligned support both at home and at school.
+                    </p>
+                    <div class="pt-2">
+                        <a href="#contact" class="inline-block px-6 py-3 rounded-full bg-brand-royal text-white font-semibold text-sm hover:bg-brand-navy transition">
+                            Get In Touch
+                        </a>
+                    </div>
+                </div>
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl overflow-hidden shadow-lg h-64">
+                        <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=800&q=80" alt="Parent and teacher interaction" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 12: ADMISSIONS -->
+    <section id="admissions" class="py-24 bg-slate-50 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-royal font-semibold text-xs tracking-widest uppercase block mb-2">Join Gurukul</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-brand-navy">Your Child's Journey Starts Here</h2>
+                <p class="text-slate-600 mt-4 text-lg">Four simple steps to secure admission.</p>
+            </div>
+
+            <!-- Process Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm relative">
+                    <span class="font-serif font-bold text-3xl text-brand-royal block mb-3">01</span>
+                    <h4 class="font-semibold text-brand-navy text-lg mb-2">Enquire</h4>
+                    <p class="text-xs text-slate-500 font-light leading-relaxed">Fill out the online form or call our admission counselors directly.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm relative">
+                    <span class="font-serif font-bold text-3xl text-brand-royal block mb-3">02</span>
+                    <h4 class="font-semibold text-brand-navy text-lg mb-2">Connect</h4>
+                    <p class="text-xs text-slate-500 font-light leading-relaxed">Discuss academic needs and programs with our academic advisors.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm relative">
+                    <span class="font-serif font-bold text-3xl text-brand-royal block mb-3">03</span>
+                    <h4 class="font-semibold text-brand-navy text-lg mb-2">Visit</h4>
+                    <p class="text-xs text-slate-500 font-light leading-relaxed">Schedule a walk-through of our campus and classroom facilities.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm relative">
+                    <span class="font-serif font-bold text-3xl text-brand-royal block mb-3">04</span>
+                    <h4 class="font-semibold text-brand-navy text-lg mb-2">Apply</h4>
+                    <p class="text-xs text-slate-500 font-light leading-relaxed">Complete document verification and finalize admission formalities.</p>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <a href="#contact" class="inline-block px-8 py-4 rounded-full bg-brand-royal text-white font-semibold shadow-lg hover:bg-brand-navy transition">
+                    Fill Admission Form Below
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 13: FAQ -->
+    <section class="py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-brand-royal font-semibold text-xs tracking-widest uppercase block mb-2">Queries</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-navy">Frequently Asked Questions</h2>
+            </div>
+
+            <div class="space-y-4">
+                
+                <!-- FAQ Item 1 -->
+                <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full p-6 text-left font-semibold text-brand-navy flex justify-between items-center bg-slate-50 hover:bg-slate-100 transition">
+                        <span>Which board curriculum does Gurukul Olympiad School follow?</span>
+                        <i class="fas fa-chevron-down text-sm transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content bg-white px-6">
+                        <p class="py-4 text-sm text-slate-600 font-light leading-relaxed">
+                            Gurukul Olympiad School is affiliated with the Central Board of Secondary Education (CBSE), New Delhi (Affiliation No. 1130819).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full p-6 text-left font-semibold text-brand-navy flex justify-between items-center bg-slate-50 hover:bg-slate-100 transition">
+                        <span>What is the SWitCh coaching program?</span>
+                        <i class="fas fa-chevron-down text-sm transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content bg-white px-6">
+                        <p class="py-4 text-sm text-slate-600 font-light leading-relaxed">
+                            SWitCh is our integrated learning approach that combines regular CBSE schooling with competitive Olympiad preparation during standard school hours, saving students extra coaching travel time.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full p-6 text-left font-semibold text-brand-navy flex justify-between items-center bg-slate-50 hover:bg-slate-100 transition">
+                        <span>Where is the school located in Chhatrapati Sambhajinagar?</span>
+                        <i class="fas fa-chevron-down text-sm transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content bg-white px-6">
+                        <p class="py-4 text-sm text-slate-600 font-light leading-relaxed">
+                            We are located near Railway Bridge, Jabinda Estate, Besides Shahanoorwadi, Beed Bypass Rd, Chhatrapati Sambhajinagar, Maharashtra 431009.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 14: CONTACT -->
+    <section id="contact" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <!-- Info & Map -->
+                <div class="lg:col-span-6 space-y-8">
+                    <div>
+                        <span class="text-brand-royal font-semibold text-xs tracking-widest uppercase block mb-2">Reach Us</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-navy">Contact & Location</h2>
+                    </div>
+
+                    <div class="space-y-4 text-slate-600 text-sm">
+                        <div class="flex items-start space-x-4">
+                            <i class="fas fa-map-marker-alt text-brand-royal text-lg mt-1"></i>
+                            <span>Railway Bridge, Jabinda Estate, Besides Shahanoorwadi, Beed Bypass Rd, Chhatrapati Sambhajinagar, Maharashtra 431009</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <i class="fas fa-phone-alt text-brand-royal text-lg"></i>
+                            <span>9373937363 / 9372937242</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <i class="fas fa-globe text-brand-royal text-lg"></i>
+                            <span>gurukulschool.net</span>
+                        </div>
+                    </div>
+
+                    <!-- Map Embed -->
+                    <div class="rounded-2xl overflow-hidden shadow-sm border border-slate-200 h-64">
+                        <iframe 
+                            class="w-full h-full border-0"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3752.48281132225!2d75.3400!3d19.8600!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bdba2e232938885%3A0x4461536b3e8e244!2sBeed%20Bypass%20Rd%2C%20Chhatrapati%20Sambhajinagar%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1680000000000!5m2!1sen!2sin" 
+                            allowfullscreen="" 
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="lg:col-span-6 bg-white p-8 rounded-3xl border border-slate-100 shadow-sm">
+                    <h3 class="font-serif text-2xl font-bold text-brand-navy mb-6">Admission Enquiry Form</h3>
+                    <form onsubmit="handleFormSubmit(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Parent Name</label>
+                            <input type="text" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-royal text-sm" placeholder="Full Name">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Phone Number</label>
+                            <input type="tel" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-royal text-sm" placeholder="10-digit mobile number">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Grade Seeking</label>
+                            <select class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-royal text-sm">
+                                <option>Primary Grade</option>
+                                <option>Middle School</option>
+                                <option>Secondary School</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Message / Query</label>
+                            <textarea rows="3" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-royal text-sm" placeholder="Your query..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-4 rounded-xl bg-brand-royal text-white font-semibold text-sm hover:bg-brand-navy transition shadow-md">
+                            Submit Enquiry
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 15: FOOTER -->
+    <footer class="bg-brand-navy text-white pt-16 pb-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-12 border-b border-slate-800">
+                <div class="md:col-span-6 space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 rounded-full bg-brand-gold text-brand-navy flex items-center justify-center font-serif font-bold">G</div>
+                        <span class="font-serif font-bold text-xl tracking-tight">GURUKUL OLYMPIAD SCHOOL</span>
+                    </div>
+                    <p class="text-xs text-slate-400 font-light max-w-sm">
+                        Affiliated to CBSE, New Delhi (Affiliation No. 1130819). Providing integrated academic and competitive education in Chhatrapati Sambhajinagar.
+                    </p>
+                </div>
+                <div class="md:col-span-6 text-left md:text-right text-xs text-slate-400 space-y-2">
+                    <p>Railway Bridge, Jabinda Estate, Besides Shahanoorwadi, Beed Bypass Rd, Chhatrapati Sambhajinagar, MH 431009</p>
+                    <p>Phone: 9373937363 / 9372937242</p>
+                    <p>Official Website: gurukulschool.net</p>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500">
+                <p>&copy; 2026 Gurukul Olympiad School. All rights reserved.</p>
+                <p class="mt-2 sm:mt-0">CBSE Affiliation Code: 1130819</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // JS Interactions & GSAP Setup
+
+        // Window Load Preloader
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            loader.style.opacity = '0';
+            loader.style.visibility = 'hidden';
+            
+            // GSAP Entrance Animations
+            gsap.from('.hero-title', { opacity: 0, y: 30, duration: 1, delay: 0.2 });
+            gsap.from('.hero-sub', { opacity: 0, y: 20, duration: 1, delay: 0.4 });
+            gsap.from('.hero-cta', { opacity: 0, y: 20, duration: 1, delay: 0.6 });
+        });
+
+        // Sticky Glass Navbar & Scroll Progress Bar
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            const progress = document.getElementById('scroll-progress');
+            
+            const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
+            const currentScroll = window.scrollY;
+            const scrollPercent = (currentScroll / totalScroll) * 100;
+            
+            progress.style.width = scrollPercent + '%';
+
+            if (currentScroll > 50) {
+                nav.classList.add('glass-nav', 'shadow-md', 'py-3');
+                nav.classList.remove('py-5');
+            } else {
+                nav.classList.remove('glass-nav', 'shadow-md');
+                nav.classList.add('py-5');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+            });
+        });
+
+        // FAQ Accordion
+        function toggleFaq(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('i');
+            
+            if (content.style.maxHeight && content.style.maxHeight !== '0px') {
+                content.style.maxHeight = '0px';
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                // Close all other open accordions
+                document.querySelectorAll('.accordion-content').forEach(el => el.style.maxHeight = '0px');
+                document.querySelectorAll('.fa-chevron-down').forEach(el => el.style.transform = 'rotate(0deg)');
+                
+                content.style.maxHeight = content.scrollHeight + 'px';
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // Gallery Filter
+        function filterGallery(category) {
+            const items = document.querySelectorAll('.gallery-item');
+            const btns = document.querySelectorAll('.gallery-btn');
+
+            btns.forEach(btn => {
+                btn.classList.remove('bg-brand-navy', 'text-white');
+                btn.classList.add('bg-slate-100', 'text-slate-700');
+            });
+
+            event.target.classList.remove('bg-slate-100', 'text-slate-700');
+            event.target.classList.add('bg-brand-navy', 'text-white');
+
+            items.forEach(item => {
+                if (category === 'all' || item.classList.contains(category)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Lightbox
+        function openLightbox(src) {
+            const lightbox = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            img.src = src;
+            lightbox.classList.add('active');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+
+        // Form Submit
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            alert('Thank you for reaching out to Gurukul Olympiad School. Our admissions team will contact you shortly.');
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
